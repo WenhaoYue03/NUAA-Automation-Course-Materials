@@ -1,0 +1,39 @@
+﻿#include <iostream>
+
+class TicketMachine {
+private:
+    static TicketMachine* instance; // 静态指针，用于指向单例对象
+    int ticketNumber; // 票号
+
+    TicketMachine() : ticketNumber(0) {} // 私有构造函数，防止外部直接创建对象
+
+public:
+    static TicketMachine* getInstance() {
+        if (instance == nullptr) {
+            instance = new TicketMachine(); // 如果实例为空，创建一个新的实例
+        }
+        return instance;
+    }
+
+    int getNextTicketNumber() {
+        return ++ticketNumber; // 返回下一个票号
+    }
+};
+
+TicketMachine* TicketMachine::instance = nullptr; // 初始化静态成员变量
+
+int main() {
+    // 获取单例对象
+    TicketMachine* machine1 = TicketMachine::getInstance();
+    TicketMachine* machine2 = TicketMachine::getInstance();
+
+    // 输出两个对象的地址，应该是相同的
+    std::cout << "Address of machine1: " << machine1 << std::endl;
+    std::cout << "Address of machine2: " << machine2 << std::endl;
+
+    // 获取下一个票号
+    std::cout << "Next ticket number from machine1: " << machine1->getNextTicketNumber() << std::endl;
+    std::cout << "Next ticket number from machine2: " << machine2->getNextTicketNumber() << std::endl;
+
+    return 0;
+}
